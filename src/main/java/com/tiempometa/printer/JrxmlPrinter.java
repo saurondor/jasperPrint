@@ -24,6 +24,7 @@
 package com.tiempometa.printer;
 
 import java.awt.Image;
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
@@ -196,7 +197,10 @@ public class JrxmlPrinter {
 	 */
 	public static void printToPrinter(Report report, PrintService printService, boolean withDialogue,
 			InputStream inputStream) throws JRException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
+		String template = report.getTemplate();
+		JasperReport jasperReport = (template != null && new File(template).exists())
+				? JasperCompileManager.compileReport(template)
+				: JasperCompileManager.compileReport(inputStream);
 		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
 		JRPrintServiceExporter exporter = new JRPrintServiceExporter();
 		exporter.setParameter(JRExporterParameter.JASPER_PRINT, print);
