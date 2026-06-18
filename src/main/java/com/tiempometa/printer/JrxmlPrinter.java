@@ -24,8 +24,6 @@
 package com.tiempometa.printer;
 
 import java.awt.Image;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.InputStream;
 
@@ -37,7 +35,6 @@ import javax.print.attribute.standard.MediaSizeName;
 
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JRExporterParameter;
-import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperPrintManager;
@@ -57,9 +54,15 @@ import net.sf.jasperreports.view.JasperViewer;
  */
 public class JrxmlPrinter {
 
+	private static JrxmlCompiler compiler = new DefaultJrxmlCompiler();
+
+	public static void setCompiler(JrxmlCompiler compiler) {
+		JrxmlPrinter.compiler = compiler;
+	}
+
 	/**
 	 * Returns a list of available printer services (printers available).
-	 * 
+	 *
 	 * @return
 	 */
 	public static PrintService[] getPrintServices() {
@@ -78,22 +81,19 @@ public class JrxmlPrinter {
 	 * @throws FileNotFoundException
 	 */
 	public static void printPreview(Report report) throws JRException, FileNotFoundException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(new FileInputStream(report.getTemplate()));
-		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, report.getParamMap(),
-				report.getDataSource());
-		JasperViewer.viewReport(jasperPrint, false);
+		printPreview(report, report.getReportInputStream());
 	}
 
 	/**
 	 * Opens a preview window with the provided {@link Report}. The print template
 	 * JRXML file is take from the provided input stream.
-	 * 
+	 *
 	 * @param report      Report settings
 	 * @param inputStream Stream to JRXML template
 	 * @throws JRException
 	 */
 	public static void printPreview(Report report, InputStream inputStream) throws JRException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
+		JasperReport jasperReport = compile(report, inputStream);
 		JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, report.getParamMap(),
 				report.getDataSource());
 		JasperViewer.viewReport(jasperPrint, false);
@@ -102,7 +102,7 @@ public class JrxmlPrinter {
 	/**
 	 * Generates an image from the provided {@link Report} with the provided zoom
 	 * level.
-	 * 
+	 *
 	 * @param report Report settings
 	 * @param zoom   Image zoom level
 	 * @return
@@ -110,16 +110,13 @@ public class JrxmlPrinter {
 	 * @throws FileNotFoundException
 	 */
 	public static Image printToImage(Report report, Float zoom) throws JRException, FileNotFoundException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(new FileInputStream(report.getTemplate()));
-		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
-		Image image = JasperPrintManager.printPageToImage(print, 0, zoom);
-		return image;
+		return printToImage(report, zoom, report.getReportInputStream());
 	}
 
 	/**
 	 * Generates an image from the provided {@link Report} with the provided zoom
 	 * level.
-	 * 
+	 *
 	 * @param report      Report settings
 	 * @param zoom        Image zoom level
 	 * @param inputStream Stream to JRXML template
@@ -127,15 +124,14 @@ public class JrxmlPrinter {
 	 * @throws JRException
 	 */
 	public static Image printToImage(Report report, Float zoom, InputStream inputStream) throws JRException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
+		JasperReport jasperReport = compile(report, inputStream);
 		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
-		Image image = JasperPrintManager.printPageToImage(print, 0, zoom);
-		return image;
+		return JasperPrintManager.printPageToImage(print, 0, zoom);
 	}
 
 	/**
 	 * Prints report with a printer dialogue window.
-	 * 
+	 *
 	 * @param report       Report settings
 	 * @param withDialogue Flag indicating if a printer dialogue should be opene
 	 *                     prior to printing
@@ -143,7 +139,7 @@ public class JrxmlPrinter {
 	 * @throws JRException
 	 */
 	public static void printToPrinter(Report report, boolean withDialogue, InputStream inputStream) throws JRException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(inputStream);
+		JasperReport jasperReport = compile(report, inputStream);
 		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
 		JasperPrintManager.printReport(print, withDialogue);
 	}
@@ -151,7 +147,7 @@ public class JrxmlPrinter {
 	/**
 	 * Prints report with a printer dialogue window. Uses template settings from
 	 * report.
-	 * 
+	 *
 	 * @param report       Report settings
 	 * @param withDialogue Flag indicating if a printer dialogue should be opene
 	 *                     prior to printing
@@ -159,15 +155,13 @@ public class JrxmlPrinter {
 	 * @throws FileNotFoundException
 	 */
 	public static void printToPrinter(Report report, boolean withDialogue) throws JRException, FileNotFoundException {
-		JasperReport jasperReport = JasperCompileManager.compileReport(report.getReportInputStream());
-		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
-		JasperPrintManager.printReport(print, withDialogue);
+		printToPrinter(report, withDialogue, report.getReportInputStream());
 	}
 
 	/**
 	 * Prints report to specified printer service (printer) with printer dialogue if
 	 * withDialogue TRUE.
-	 * 
+	 *
 	 * @param report       Report settings
 	 * @param printService Printer to print to
 	 * @param withDialogue Flag indicating if a printer dialogue should be opene
@@ -179,7 +173,6 @@ public class JrxmlPrinter {
 		try {
 			printToPrinter(report, printService, withDialogue, report.getReportInputStream());
 		} catch (FileNotFoundException e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	}
@@ -187,7 +180,7 @@ public class JrxmlPrinter {
 	/**
 	 * Prints report to specified printer service (printer) with printer dialogue if
 	 * withDialogue TRUE. Uses template settings from report.
-	 * 
+	 *
 	 * @param report       Report settings
 	 * @param printService Printer to print to
 	 * @param withDialogue Flag indicating if a printer dialogue should be opene
@@ -197,10 +190,7 @@ public class JrxmlPrinter {
 	 */
 	public static void printToPrinter(Report report, PrintService printService, boolean withDialogue,
 			InputStream inputStream) throws JRException {
-		String template = report.getTemplate();
-		JasperReport jasperReport = (template != null && new File(template).exists())
-				? JasperCompileManager.compileReport(template)
-				: JasperCompileManager.compileReport(inputStream);
+		JasperReport jasperReport = compile(report, inputStream);
 		JasperPrint print = JasperFillManager.fillReport(jasperReport, report.getParamMap(), report.getDataSource());
 		JRPrintServiceExporter exporter = new JRPrintServiceExporter();
 		exporter.setParameter(JRExporterParameter.JASPER_PRINT, print);
@@ -209,5 +199,9 @@ public class JrxmlPrinter {
 		exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PAGE_DIALOG, Boolean.FALSE);
 		exporter.setParameter(JRPrintServiceExporterParameter.DISPLAY_PRINT_DIALOG, withDialogue);
 		exporter.exportReport();
+	}
+
+	private static JasperReport compile(Report report, InputStream fallbackStream) throws JRException {
+		return compiler.compile(report, fallbackStream);
 	}
 }
