@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.5.1  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="test_report1" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="97d91afe-7b25-4718-a6e0-dbfa26f33e12">
+	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table 1_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<subDataset name="dataset1" uuid="f4516114-1877-4683-b3b2-10233a2c0719">
+		<field name="name" class="java.lang.String"/>
+		<field name="time" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="EVENT_TITLE" class="java.lang.String"/>
+	<parameter name="EVENT_SUBTITLE" class="java.lang.String"/>
+	<parameter name="EVENT_LOCATION" class="java.lang.String"/>
+	<parameter name="EVENT_DATE" class="java.lang.String"/>
+	<parameter name="REPORT_TITLE" class="java.lang.String"/>
+	<parameter name="EVENT_WEBPAGE" class="java.lang.String"/>
+	<parameter name="CATEGORY_NAME" class="java.lang.String"/>
+	<parameter name="IMAGE_TOP_RIGHT" class="java.lang.String"/>
+	<parameter name="IMAGE_TOP_LEFT" class="java.lang.String"/>
+	<parameter name="IMAGE_BOTTOM_RIGHT" class="java.lang.String"/>
+	<parameter name="IMAGE_BOTTOM_LEFT" class="java.lang.String"/>
+	<parameter name="REPORT_PRINT_TIME" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="bib" class="java.lang.String">
+		<fieldDescription><![CDATA[bib]]></fieldDescription>
+	</field>
+	<field name="category" class="java.lang.String">
+		<fieldDescription><![CDATA[category]]></fieldDescription>
+	</field>
+	<field name="chipCategoryPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[chipCategoryPosition]]></fieldDescription>
+	</field>
+	<field name="chipDiff" class="java.lang.String">
+		<fieldDescription><![CDATA[chipDiff]]></fieldDescription>
+	</field>
+	<field name="chipGenderPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[chipGenderPosition]]></fieldDescription>
+	</field>
+	<field name="chipGeneralPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[chipGeneralPosition]]></fieldDescription>
+	</field>
+	<field name="chipTime" class="java.lang.String">
+		<fieldDescription><![CDATA[chipTime]]></fieldDescription>
+	</field>
+	<field name="class" class="java.lang.Class">
+		<fieldDescription><![CDATA[class]]></fieldDescription>
+	</field>
+	<field name="finishDate" class="java.util.Date">
+		<fieldDescription><![CDATA[finishDate]]></fieldDescription>
+	</field>
+	<field name="firstName" class="java.lang.String">
+		<fieldDescription><![CDATA[firstName]]></fieldDescription>
+	</field>
+	<field name="fullName" class="java.lang.String">
+		<fieldDescription><![CDATA[fullName]]></fieldDescription>
+	</field>
+	<field name="lastName" class="java.lang.String">
+		<fieldDescription><![CDATA[lastName]]></fieldDescription>
+	</field>
+	<field name="middleName" class="java.lang.String">
+		<fieldDescription><![CDATA[middleName]]></fieldDescription>
+	</field>
+	<field name="officialCategoryPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[officialCategoryPosition]]></fieldDescription>
+	</field>
+	<field name="officialDiff" class="java.lang.String">
+		<fieldDescription><![CDATA[officialDiff]]></fieldDescription>
+	</field>
+	<field name="officialGenderPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[officialGenderPosition]]></fieldDescription>
+	</field>
+	<field name="officialGeneralPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[officialGeneralPosition]]></fieldDescription>
+	</field>
+	<field name="officialTime" class="java.lang.String">
+		<fieldDescription><![CDATA[officialTime]]></fieldDescription>
+	</field>
+	<field name="procedence" class="java.lang.String">
+		<fieldDescription><![CDATA[procedence]]></fieldDescription>
+	</field>
+	<field name="splits" class="java.util.List">
+		<fieldDescription><![CDATA[splits]]></fieldDescription>
+	</field>
+	<field name="team" class="java.lang.String">
+		<fieldDescription><![CDATA[team]]></fieldDescription>
+	</field>
+	<title>
+		<band height="113">
+			<textField>
+				<reportElement x="118" y="50" width="517" height="20" uuid="584439f6-48b3-4496-a86f-032a5792f631"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EVENT_SUBTITLE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="118" y="73" width="244" height="20" uuid="f2615a51-2688-4244-ad50-827016694746"/>
+				<textElement verticalAlignment="Middle">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EVENT_LOCATION}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="535" y="73" width="100" height="20" uuid="92fa2a26-b410-41e1-891a-2ab17ae9e37f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="14"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EVENT_DATE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="118" y="93" width="517" height="20" uuid="1d9a31c5-78ca-4566-b01d-99bffb52ce96"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{CATEGORY_NAME}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="6" y="10" width="100" height="100" uuid="17a9ef75-ab38-44e7-9dd1-c5f0c7386084"/>
+				<imageExpression><![CDATA[$P{IMAGE_TOP_LEFT}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="118" y="10" width="517" height="37" uuid="fd0327ae-f185-4836-a512-4b0d2f67d0da"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="24" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EVENT_TITLE}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="645" y="10" width="100" height="100" uuid="e7182fb0-c5bf-4109-bb5b-7a402bc38302"/>
+				<imageExpression><![CDATA[$P{IMAGE_TOP_RIGHT}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="49" splitType="Stretch">
+			<printWhenExpression><![CDATA[$V{PAGE_NUMBER} > 1]]></printWhenExpression>
+			<textField>
+				<reportElement x="0" y="2" width="752" height="25" uuid="631c9824-6885-4578-a34e-ef7c4c3386a0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{EVENT_TITLE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="118" y="25" width="517" height="20" uuid="d79d764c-e39e-42c4-aa7f-97a060f22f09"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{CATEGORY_NAME}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="36" splitType="Stretch">
+			<staticText>
+				<reportElement x="100" y="4" width="150" height="27" uuid="e8a68ef0-baef-4fbd-8b64-ce3e7a73e29c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Nombre]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="4" width="28" height="27" uuid="f4b7fb2e-7b75-48fe-8844-a14a42a5ec23"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Lugar]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="260" y="4" width="53" height="27" uuid="cbfbf6b3-7deb-48b9-a588-48c52dcd8e4d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tiempo Oficial]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="40" y="4" width="53" height="27" uuid="b79884c4-5f31-4447-9422-ef8d9701ad4d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Número]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="460" y="5" width="110" height="27" uuid="83298501-a0c5-4e21-b6b5-1cc9af008c22"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Equipo]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="578" y="5" width="110" height="27" uuid="d5572eeb-b394-4bef-9018-23d9c935687d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Procedencia]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="324" y="5" width="50" height="27" uuid="b1030235-36ea-416b-bd6c-37979057a3ea"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Lugar rama]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="390" y="5" width="58" height="27" uuid="26ef292a-9b94-4b0f-8eb7-688a41953ddf"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Lugar general]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="698" y="5" width="53" height="27" uuid="018b778a-fa3a-493d-8bad-35c8850c5f91"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Tiempo Chip]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="33" splitType="Stretch">
+			<textField>
+				<reportElement x="100" y="1" width="150" height="27" uuid="44febf9b-b350-4803-9dcc-2f41a0e2891c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{fullName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="1" width="53" height="27" uuid="a8698dba-9354-4e63-92d8-38f9422afaeb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{bib}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="260" y="1" width="53" height="27" uuid="a12c32ec-050b-4697-b8da-e6b16d52cd86"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{officialTime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="1" y="1" width="28" height="27" uuid="b9868036-3dd1-4788-bbbc-92d2d55e307b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{officialCategoryPosition}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="460" y="2" width="110" height="27" uuid="ad45ef6b-4afc-4a28-b8ba-5b2c33a6ecf8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{team}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="580" y="2" width="108" height="27" uuid="9f58b0bc-0bd9-4f0e-b313-2694832940dc"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{procedence}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="324" y="2" width="50" height="27" uuid="2734757f-7850-48f2-8ede-66d27a6b79ac"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{officialGenderPosition}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="390" y="2" width="58" height="27" uuid="59d31167-98b2-4b49-ad57-e0e2ac572879"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{officialGeneralPosition}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="698" y="2" width="53" height="27" uuid="8bad6045-bbe2-471a-b290-5bc4a1a1d21e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{chipTime}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<image>
+				<reportElement x="4" y="2" width="50" height="50" uuid="c070b2cc-541c-4fdf-b7f5-8356241bbbd1"/>
+				<imageExpression><![CDATA[$P{IMAGE_BOTTOM_LEFT}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="699" y="2" width="50" height="50" uuid="c258d0a6-daa6-4b6e-a1d9-03a51ca7ff01"/>
+				<imageExpression><![CDATA[$P{IMAGE_BOTTOM_RIGHT}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="60" y="30" width="128" height="20" uuid="0a053613-1a40-444e-9476-5146a04a2ac3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{REPORT_PRINT_TIME}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="60" y="7" width="634" height="20" uuid="8b2cbb65-7aab-442d-a369-1b91589fd81f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{EVENT_WEBPAGE}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="566" y="30" width="128" height="20" uuid="90a71ad2-2c7e-4187-a9c5-3c9d452b3d1d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de " + $V{PAGE_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="188" y="30" width="378" height="20" uuid="766d168c-8eb3-4cac-a908-48079f466200"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$P{EVENT_WEBPAGE}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
