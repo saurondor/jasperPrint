@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Prototype, not production. Recreates - using real Jasper mechanisms
+  instead of the fragility they replace - the structural pattern
+  actually found in real organizer certificates in tiempometa_development
+  (e.g. event 8928, "1er CARRERA GODINEZ 2026"): a full-bleed background
+  image with centered, white, large text fields for name/time/place.
+
+  What the real Liquid/CKEditor version does instead: ~10 empty
+  <p>&nbsp;</p> paragraphs stacked above the first real field, used
+  purely as vertical spacers to push text down to line up with blank
+  areas pre-designed into the background image - fragile to any font
+  substitution or line-height difference. Here that's just real y
+  coordinates on each element.
+
+  BACKGROUND_IMAGE is a byte[] parameter (the Lambda-side design
+  fetches the organizer's uploaded image itself and passes bytes in,
+  rather than letting Jasper fetch a URL - see
+  doc/CERTIFICATE_JASPER_MIGRATION.md, tiempoMeta_web repo).
+-->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="certificate_simple_background" pageWidth="792" pageHeight="612"
+              orientation="Landscape" columnWidth="792" leftMargin="0" rightMargin="0"
+              topMargin="0" bottomMargin="0">
+
+	<parameter name="BACKGROUND_IMAGE" class="byte[]"/>
+
+	<field name="fullName" class="java.lang.String">
+		<fieldDescription><![CDATA[fullName]]></fieldDescription>
+	</field>
+	<field name="officialTime" class="java.lang.String">
+		<fieldDescription><![CDATA[officialTime]]></fieldDescription>
+	</field>
+	<field name="chipTime" class="java.lang.String">
+		<fieldDescription><![CDATA[chipTime]]></fieldDescription>
+	</field>
+	<field name="officialCategoryPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[officialCategoryPosition]]></fieldDescription>
+	</field>
+	<field name="officialGeneralPosition" class="java.lang.Integer">
+		<fieldDescription><![CDATA[officialGeneralPosition]]></fieldDescription>
+	</field>
+	<field name="category" class="java.lang.String">
+		<fieldDescription><![CDATA[category]]></fieldDescription>
+	</field>
+
+	<background>
+		<band height="612">
+			<image>
+				<reportElement x="0" y="0" width="792" height="612"/>
+				<imageExpression><![CDATA[$P{BACKGROUND_IMAGE}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+
+	<detail>
+		<band height="612">
+			<textField>
+				<reportElement x="46" y="220" width="700" height="50" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="36" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fullName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="290" width="700" height="40" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tiempo Oficial:  " + $F{officialTime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="332" width="700" height="40" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Tiempo Chip:  " + $F{chipTime}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="390" width="700" height="35" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="20" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lugar:  " + $F{officialCategoryPosition}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="425" width="700" height="30" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="460" width="700" height="30" forecolor="#FFFFFF"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Lugar general:  " + $F{officialGeneralPosition}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,0 +1,18 @@
+[
+  {
+    "fullName": "MARIA FERNANDA GONZALEZ LOPEZ",
+    "firstName": "MARIA FERNANDA",
+    "middleName": "GONZALEZ",
+    "lastName": "LOPEZ",
+    "bib": "1042",
+    "officialTime": "00:52:14",
+    "chipTime": "00:51:58",
+    "category": "Libre Femenil",
+    "officialCategoryPosition": 3,
+    "officialGeneralPosition": 27,
+    "splits": [
+      { "phaseLabel": "5K", "chipTime": "00:25:41", "splitTime": 1541, "runTime": 1541 },
+      { "phaseLabel": "10K", "chipTime": "00:51:58", "splitTime": 1577, "runTime": 3118 }
+    ]
+  }
+]
